@@ -237,5 +237,6 @@ In order to produce a uniquely identifiable distribution:
 Feedstock Maintainers
 =====================
 
+* [@killua156](https://github.com/killua156/)
 * [@rxm7706](https://github.com/rxm7706/)
 
