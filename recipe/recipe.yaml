@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "14.1.1"
+  version: "14.1.2"
 
 package:
   name: bmad-module-skill-forge
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://registry.npmjs.org/bmad-module-skill-forge/-/bmad-module-skill-forge-${{ version }}.tgz
-  sha256: 80e8eb60e5a98755a49118a3d36ca6cf6d308504b740c09a12c2f2f85c3721d5
+  sha256: bd79e544119fc42e432ca83a838b15ae1f6b92406d735f12cdc15a4a9a8f3000
 
 build:
   number: 0
