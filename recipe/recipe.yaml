@@ -11,6 +11,8 @@ package:
 source:
   url: https://registry.npmjs.org/bmad-module-skill-forge/-/bmad-module-skill-forge-${{ version }}.tgz
   sha256: 144d7c8efc2343d7041bc0520f7a6d6cc5d7a16a9110b61e5bc9cf39c480dc0a
+  # Keeps npm pack away from the build scripts and npm's own logs in SRC_DIR.
+  target_directory: src
 
 build:
   number: 0
@@ -18,14 +20,17 @@ build:
     - if: unix
       then:
         - set -ex
+        - cd src
         - npm pack --ignore-scripts
-        - npm install --global "${SRC_DIR}/bmad-module-skill-forge-${{ version }}.tgz"
+        - npm install --global "${SRC_DIR}/src/bmad-module-skill-forge-${{ version }}.tgz"
         - pnpm install --prod --ignore-scripts
         - pnpm-licenses generate-disclaimer --prod --output-file=third-party-licenses.txt
       else:
+        - cd src
+        - if %ERRORLEVEL% neq 0 exit 1
         - call npm pack --ignore-scripts
         - if %ERRORLEVEL% neq 0 exit 1
-        - call npm install --global %SRC_DIR%/bmad-module-skill-forge-${{ version }}.tgz
+        - call npm install --global %SRC_DIR%/src/bmad-module-skill-forge-${{ version }}.tgz
         - if %ERRORLEVEL% neq 0 exit 1
         - call pnpm install --prod --ignore-scripts
         - if %ERRORLEVEL% neq 0 exit 1
@@ -51,8 +56,8 @@ tests:
 about:
   license: MIT
   license_file:
-    - LICENSE
-    - third-party-licenses.txt
+    - src/LICENSE
+    - src/third-party-licenses.txt
   summary: BMAD module — Turn code and docs into instructions AI agents can actually follow. Progressive capability tiers (Quick/Forge/Forge+/Deep).
   description: |
     **Turn code and docs into instructions AI agents can actually follow.**
