@@ -2,7 +2,7 @@
 schema_version: 1
 
 context:
-  version: "14.6.2"
+  version: "14.6.3"
 
 package:
   name: bmad-module-skill-forge
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://registry.npmjs.org/bmad-module-skill-forge/-/bmad-module-skill-forge-${{ version }}.tgz
-  sha256: 48ccc853f0febdfdf08d7f29aefe7108de01379f8c3c0cf1b5d72a6f0398a73c
+  sha256: 8dda67c7da27087d8da1740a99fbfaf3426b1329ea6eabd948009ff302eeb5cc
   # Keeps npm pack away from the build scripts and npm's own logs in SRC_DIR.
   target_directory: src
 
