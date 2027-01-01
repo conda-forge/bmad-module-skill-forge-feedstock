@@ -13,6 +13,14 @@ Development: https://github.com/armelhbobdad/bmad-module-skill-forge
 
 **Turn code and docs into instructions AI agents can actually follow.**
 
+Skill Forge is a set of agent skills. This command installs them into the
+project you run it in, at the release of this package:
+
+    pixi run bmad-skill-forge-install -t claude-code,universal
+
+Then ask your coding agent to run `bmad setup skf`. To update, run
+`pixi update` and the command again.
+
 Current build status
 ====================
 
