@@ -37,3 +37,16 @@ test('it starts the real installer and passes its exit status on', () => {
   assert.doesNotMatch(text, /Next, ask your coding agent/)
   assert.deepEqual(readdirSync(dir), [])
 })
+
+test('the helper program names the packaged release and finds an empty project', () => {
+  const dir = mkdtempSync(join(tmpdir(), 'skf-test-'))
+  const inDir = (...words) => spawnSync(words.join(' '), { shell: true, encoding: 'utf8', cwd: dir })
+  assert.equal(inDir('bmad-module-skill-forge', '--version').stdout.trim(), process.env.PACKAGED_VERSION)
+  assert.equal(inDir('bmad-module-skill-forge', '--help').status, 0)
+  const steps = inDir('bmad-module-skill-forge', 'install')
+  assert.equal(steps.status, 0, steps.stderr)
+  assert.ok(steps.stdout.includes(`#v${process.env.PACKAGED_VERSION}`), steps.stdout)
+  const status = inDir('bmad-module-skill-forge', 'status')
+  assert.equal(status.status, 0, status.stderr)
+  assert.match(status.stdout, /not installed/)
+})
